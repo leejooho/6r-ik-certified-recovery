@@ -29,4 +29,21 @@ The algorithm selects a retained triple, recovers configurations and checks a lo
 
 See the solver notes in `ik6/README.md` and the experiment guide in `study/README.md` inside the archive. The scripts in analysis support the nominal model replay, joint-limit analysis and figures. The external packages in study/requirements-study.txt are needed only for the corresponding experiments.
 
-The input generator leaves any existing arrays in place. Machine arithmetic can affect the last bits. Exact replication of the reported benchmark requires the archived arrays, output records and manifests. The stand-alone example and unit tests do not require those records.
+
+## Reproduce the paper
+
+Extract [the source archive](6R_IK_Source_v1.0.0.zip) and [the experimental records](6R_IK_Records_v1.0.0.zip) into the **same empty directory**. The two archives have no overlapping files. For an exact replay use the archived arrays. Skip the input generator in the example above. See `REPLAY.md` in the records archive for the table and figure index.
+
+Records SHA-256  `2f0d6be6e303a866f013c0596a38871859922a6254ff8abfed37e1c229a44753`
+
+    sha256sum -c SHA256SUMS
+    python -m pip install -r requirements-replay.txt
+    python reproduce.py --quick
+    python analysis/selection.py
+    python analysis/stops.py
+    python analysis/model_replay.py
+    python analysis/perturbations.py
+    python analysis/tables.py
+    python analysis/figures.py
+
+The main replay checks 1,750 targets, 6,350 real configurations and 74 empty sets. The separate 300-target replay reuses a subset of the same targets. The model checks cover 224 spectral and 40 spherical-wrist cases. Timings refer to the original runs. The B1 and B2 inputs are available separately from [Wan and Harada](https://wanweiwei07.github.io/ufca_ik/). Only our derived results and certificates for those benchmarks are included.
